@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>No-Code AI Platform MVP</title>
+  <style>
+    body { margin:0; font-family: Arial; display:flex; height:100vh; }
+    .left {
+      width:35%; background:#0f172a; color:white; padding:15px;
+    }
+    .right {
+      width:65%; background:white;
+    }
+    textarea {
+      width:100%; height:200px;
+    }
+    button {
+      width:100%; padding:10px; margin-top:10px;
+      background:#38bdf8; border:none; cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="left">
+  <h2>🧠 AI No-Code Builder</h2>
+
+  <textarea id="prompt" placeholder="اكتب: موقع شركة حديث فيه زر وخدمات"></textarea>
+
+  <button onclick="generate()">توليد الموقع</button>
+</div>
+
+<iframe class="right" id="preview"></iframe>
+
+<script>
+/**
+ * 🧠 Component System (Core of No-Code Platforms)
+ */
+const components = {
+  hero: () => `
+    <section style="padding:60px;text-align:center;background:#111827;color:white">
+      <h1>مرحبا بك</h1>
+      <p>نظام No-Code AI MVP</p>
+      <button style="padding:10px 20px;background:#38bdf8;border:none;color:white">ابدأ</button>
+    </section>
+  `,
+
+  services: () => `
+    <section style="padding:40px;text-align:center">
+      <h2>خدماتنا</h2>
+      <div style="display:flex;justify-content:center;gap:10px">
+        <div>تصميم</div>
+        <div>برمجة</div>
+        <div>AI</div>
+      </div>
+    </section>
+  `,
+
+  footer: () => `
+    <footer style="padding:20px;text-align:center;background:#111827;color:white">
+      © No-Code AI Platform
+    </footer>
+  `
+};
+
+/**
+ * 🧠 Renderer (JSON → Website)
+ */
+function render(json) {
+  return json.components.map(c => components[c]).join("");
+}
+
+/**
+ * 🤖 AI Simulation (بدون API عشان يبقى سهل تشغيل)
+ * هنا بنحاكي OpenAI لكن فعليًا ممكن تستبدله بـ API
+ */
+function fakeAI(prompt) {
+
+  if (prompt.includes("شركة")) {
+    return {
+      components: ["hero", "services", "footer"]
+    };
+  }
+
+  return {
+    components: ["hero", "footer"]
+  };
+}
+
+/**
+ * 🚀 Generate Site
+ */
+function generate() {
+  const prompt = document.getElementById("prompt").value;
+
+  const json = fakeAI(prompt);
+
+  const html = render(json);
+
+  document.getElementById("preview").srcdoc = html;
+}
+</script>
+
+</body>
+</html>
